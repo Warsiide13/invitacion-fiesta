@@ -261,7 +261,7 @@ button { font: inherit; cursor: pointer; }
 .invitation-open .hero-copy { animation: enter 760ms var(--ease) both; }
 .eyebrow { color: #fff0f6; font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
 h1 { margin-block: 10px 15px; font: 400 clamp(3.6rem, 14vw, 8rem)/.88 var(--display); letter-spacing: -.06em; overflow-wrap: anywhere; }
-h1 > [data-nombre] { display: block; }
+h1 > [data-nombre] { display: block; margin-bottom: .13em; font-size: clamp(1.95rem, 8.7vw, 4.2rem); line-height: .98; letter-spacing: -.045em; }
 h1 em, .exclamation { color: #ffe2ef; font-weight: 400; font-style: italic; }
 .intro { margin-bottom: 17px; max-width: 32ch; color: #fff8fb; font-size: clamp(.94rem, 2vw, 1.15rem); }
 .cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
@@ -356,6 +356,7 @@ h2 { font: 400 clamp(2.8rem, 7vw, 5rem)/.97 var(--display); letter-spacing: -.06
 .countdown { margin: 21px auto 0; text-align: center; }
 .countdown h3 { margin-bottom: 11px; color: var(--berry-dark); font-size: .76rem; letter-spacing: .13em; text-transform: uppercase; }
 .clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 390px; margin-inline: auto; }
+.clock.days-only { grid-template-columns: minmax(0, 1fr); max-width: 112px; }
 .clock div { padding: 6px 2px; border-radius: 8px; }
 .clock strong { display: block; color: var(--berry); font: 700 clamp(1.2rem, 5.8vw, 2.1rem)/1.15 var(--display); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
 .clock span { color: var(--muted); font-size: .72rem; }
@@ -447,6 +448,9 @@ h2 { font: 400 clamp(2.8rem, 7vw, 5rem)/.97 var(--display); letter-spacing: -.06
   to { transform: translateY(3%) scale(1.08); }
 }
 @media (max-width: 440px) {
+  .brand { flex: 1; min-width: 0; flex-wrap: nowrap; font-size: .85rem; }
+  .brand-prefix { display: none; }
+  .brand [data-nombre] { overflow-wrap: anywhere; }
   .music { width: 44px; justify-content: center; padding: 0; }
   #music-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

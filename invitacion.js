@@ -8,6 +8,7 @@ document.querySelectorAll('[data-nombre]').forEach((element) => {
 });
 get('lugar').textContent = party.lugar;
 get('direccion').textContent = party.direccion;
+get('direccion').hidden = !party.direccion;
 
 const partyDate = new Date(party.fecha);
 const dateOptions = { timeZone: party.zonaHoraria };
@@ -15,9 +16,9 @@ if (Number.isFinite(partyDate.getTime())) {
   const date = new Intl.DateTimeFormat('es-MX', {
     ...dateOptions, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   }).format(partyDate);
-  get('fecha').dateTime = party.fecha;
+  get('fecha').dateTime = party.horaPorConfirmar ? party.fecha.slice(0, 10) : party.fecha;
   get('fecha').textContent = date.charAt(0).toUpperCase() + date.slice(1);
-  get('hora').textContent = new Intl.DateTimeFormat('es-MX', {
+  get('hora').textContent = party.horaPorConfirmar ? 'Hora por confirmar' : new Intl.DateTimeFormat('es-MX', {
     ...dateOptions, hour: 'numeric', minute: '2-digit', hour12: true,
   }).format(partyDate);
 } else {
@@ -40,6 +41,10 @@ if (/^[1-9]\d{7,14}$/.test(party.whatsapp)) {
 const clock = get('clock');
 const fields = ['days', 'hours', 'minutes', 'seconds'].map(get);
 const countdownMessage = get('countdown-message');
+if (party.horaPorConfirmar) {
+  clock.classList.add('days-only');
+  fields.slice(1).forEach((field) => { field.parentElement.hidden = true; });
+}
 function updateCountdown() {
   const remaining = Math.ceil((partyDate.getTime() - Date.now()) / 1000);
   if (!Number.isFinite(remaining) || remaining <= 0) {
@@ -51,7 +56,8 @@ function updateCountdown() {
     return false;
   }
   const values = [
-    Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
+    party.horaPorConfirmar ? Math.ceil(remaining / 86400) : Math.floor(remaining / 86400),
+    Math.floor(remaining / 3600) % 24,
     Math.floor(remaining / 60) % 60, remaining % 60,
   ];
   fields.forEach((field, index) => {
