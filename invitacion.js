@@ -81,10 +81,9 @@ function syncMusicButton() {
   musicButton.setAttribute('aria-pressed', String(playing));
   get('music-label').textContent = playing ? 'Pausar música' : 'Activar música';
 }
-async function playMusic(startAt) {
+async function playMusic() {
   try {
     musicFeedback.textContent = '';
-    if (startAt !== undefined) melody.currentTime = startAt;
     await melody.play();
   } catch (error) {
     if (error.name !== 'AbortError') {
@@ -124,8 +123,17 @@ function queueSlideNavigation() {
   if (slideFrame) return;
   slideFrame = requestAnimationFrame(() => {
     slideFrame = 0;
-    const midpoint = (topbar.getBoundingClientRect().bottom + slideNav.getBoundingClientRect().top) / 2;
-    const visibleSlide = slides.findIndex((slide) => slide.getBoundingClientRect().bottom > midpoint);
+    const headerEdge = topbar.getBoundingClientRect().bottom;
+    const midpoint = (headerEdge + slideNav.getBoundingClientRect().top) / 2;
+    const bounds = slides.map((slide) => slide.getBoundingClientRect());
+    const previousStation = Math.max(0, bounds.findLastIndex((slide) => slide.top <= headerEdge + 1));
+    const nextStop = bounds[previousStation + 1];
+    const distance = headerEdge - bounds[previousStation].top;
+    const span = nextStop ? nextStop.top - bounds[previousStation].top : 1;
+    const fraction = nextStop ? Math.min(1, Math.max(0, distance / span)) : 0;
+    slideNav.style.setProperty('--rail', `${(previousStation + fraction) * 100 / (slides.length - 1)}%`);
+    const visibleSlide = bounds.findIndex((slide) => slide.bottom > midpoint);
+    if (visibleSlide >= 0) document.documentElement.dataset.station = slides[visibleSlide].id;
     if (visibleSlide < 0 || visibleSlide === activeSlide) return;
     slideLinks[activeSlide].removeAttribute('aria-current');
     slideLinks[visibleSlide].setAttribute('aria-current', 'location');
@@ -150,7 +158,7 @@ window.addEventListener('resize', measureSlideControls);
 window.addEventListener('pageshow', measureSlideControls);
 measureSlideControls();
 
-const colors = ['#a51852', '#e84583', '#ff8fb9', '#ffd1e3', '#fff', '#df6ca1'];
+const colors = ['#e74c3c', '#2f74cb', '#ffcc42', '#fff4bd', '#f7fbff', '#57a866'];
 let confettiFrame = 0;
 let activeBurst = null;
 function clearBurst() {
@@ -182,7 +190,7 @@ function celebrate(trigger, starlight = false, canvas = get('confetti')) {
     speed: 130 + Math.random() * 420,
     twist: Math.random() * 10 - 5,
     size: 4 + Math.random() * 8,
-    color: starlight && index % 3 === 0 ? '#f4ac65' : colors[index % colors.length],
+    color: starlight && index % 3 === 0 ? '#ffc940' : colors[index % colors.length],
     shape: index % 3,
   }));
   const start = performance.now();
@@ -202,9 +210,9 @@ function celebrate(trigger, starlight = false, canvas = get('confetti')) {
       paint.fillStyle = color;
       if (starlight) {
         paint.beginPath();
-        for (let point = 0; point < 8; point++) {
-          const direction = point * Math.PI / 4;
-          const radius = point % 2 === 0 ? size : size * .28;
+        for (let point = 0; point < 10; point++) {
+          const direction = point * Math.PI / 5 - Math.PI / 2;
+          const radius = point % 2 === 0 ? size : size * .45;
           const x = Math.cos(direction) * radius;
           const y = Math.sin(direction) * radius;
           if (point === 0) paint.moveTo(x, y);
@@ -231,7 +239,7 @@ opener.addEventListener('click', () => celebrate(opener));
 
 const ambient = get('ambient-confetti');
 const motionToggle = get('motion-toggle');
-const palette = ['#a83c68', '#e16d98', '#f3acc8', '#c27853', '#edc088'];
+const palette = ['#dc4542', '#226ecd', '#edab21', '#529459', '#ffe17c'];
 const pieces = document.createDocumentFragment();
 for (let index = 0; index < 25; index++) {
   const piece = document.createElement('span');
@@ -273,6 +281,7 @@ function revealInvitation() {
   destination.focus({ preventScroll: true });
   syncAmbient();
   queueSlideNavigation();
+  observeToyArrivals();
 }
 
 motionToggle.addEventListener('click', () => {
@@ -289,7 +298,7 @@ gate.addEventListener('animationend', (event) => {
   if (event.target === gate && event.animationName === 'gate-exit') revealInvitation();
 });
 envelopeTrigger.addEventListener('click', () => {
-  playMusic(33);
+  playMusic();
   if (reducedMotion.matches) {
     revealInvitation();
     return;
@@ -308,30 +317,144 @@ window.addEventListener('load', () => {
 }, { once: true });
 
 const wishButton = get('wish-button');
-const wishScene = get('wish-scene');
+const wishDialog = get('wish-dialog');
+const wishToggle = get('wish-toggle');
+const wishCandle = wishDialog.querySelector('.cake-seven');
 const wishMessage = get('wish-message');
-const wishLabel = get('wish-label');
-wishButton.hidden = false;
+const wishSparks = get('wish-sparks');
+let wishTimer;
+
+function setCandleBlown(blown) {
+  wishDialog.toggleAttribute('data-blown', blown);
+  wishToggle.textContent = blown ? 'Volver a encender' : 'Soplar la vela';
+  wishCandle.setAttribute('aria-label', wishToggle.textContent);
+  wishMessage.textContent = blown ? '¡Que tu deseo se cumpla!' : '';
+  if (blown) celebrate(wishCandle, true, wishSparks);
+  else if (activeBurst === wishSparks) clearBurst();
+}
+
 wishButton.addEventListener('click', () => {
-  const madeWish = wishScene.toggleAttribute('data-wish');
-  wishLabel.textContent = madeWish ? 'Volver a encender' : 'Pide un deseo';
-  wishMessage.textContent = madeWish ? '¡Que tu deseo se cumpla!' : '';
-  if (madeWish) celebrate(wishButton, true);
+  setCandleBlown(false);
+  wishDialog.showModal();
+  wishToggle.focus();
+  if (reducedMotion.matches) setCandleBlown(true);
+  else wishTimer = window.setTimeout(() => setCandleBlown(true), 720);
+});
+function toggleCandle() {
+  window.clearTimeout(wishTimer);
+  setCandleBlown(!wishDialog.hasAttribute('data-blown'));
+}
+wishToggle.addEventListener('click', toggleCandle);
+wishCandle.addEventListener('click', toggleCandle);
+wishDialog.addEventListener('close', () => {
+  window.clearTimeout(wishTimer);
+  if (activeBurst === wishSparks) clearBurst();
+  wishButton.focus({ preventScroll: true });
+});
+
+const boxButton = get('toy-box-button');
+const toyDialog = get('toy-dialog');
+const toyMessage = get('toy-message');
+const toyReactions = {
+  buzz: {
+    message: '¡Buzz ha despegado!',
+    movement: ['none', 'translate3d(9px, -17px, 24px) rotate(10deg) scale(1.12)', 'none'],
+  },
+  woody: {
+    message: 'Woody te saluda con el sombrero.',
+    movement: ['none', 'translate3d(0, -5px, 20px) rotate(-15deg) scale(1.11)', 'none'],
+  },
+  jessie: {
+    message: '¡Jessie se puso a bailar!',
+    movement: ['none', 'translateZ(16px) rotate(-14deg) scale(1.09)', 'translate3d(0, -8px, 20px) rotate(13deg) scale(1.12)', 'none'],
+  },
+  rex: {
+    message: '¡Rex está moviendo la cola!',
+    movement: ['none', 'translate3d(-6px, -3px, 17px) rotate(-8deg) scale(1.12)', 'translate3d(6px, -3px, 17px) rotate(8deg) scale(1.12)', 'none'],
+  },
+  papa: {
+    message: '¡Al Señor Cara de Papa casi se le cae el sombrero!',
+    movement: ['none', 'translateZ(19px) rotate(16deg) scale(1.11)', 'translateZ(15px) rotate(-9deg) scale(1.08)', 'none'],
+  },
+};
+boxButton.addEventListener('click', () => {
+  toyMessage.textContent = '';
+  toyDialog.showModal();
+});
+toyDialog.addEventListener('close', () => boxButton.focus({ preventScroll: true }));
+toyDialog.querySelectorAll('[data-toy]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const reaction = toyReactions[button.dataset.toy];
+    toyMessage.textContent = reaction.message;
+    if (reducedMotion.matches) return;
+    const portrait = button.querySelector('img');
+    portrait.getAnimations().forEach((animation) => animation.cancel());
+    portrait.animate(reaction.movement.map((transform) => ({ transform })), {
+      duration: 620,
+      easing: 'ease-in-out',
+    });
+  });
+});
+
+const collectibleStars = Array.from(document.querySelectorAll('[data-star]'));
+const starProgress = get('star-progress');
+const starNotice = get('star-notice');
+const starBadge = get('star-badge');
+let collectedStars = 0;
+let noticeTimer;
+collectibleStars.forEach((star) => {
+  star.addEventListener('click', () => {
+    star.setAttribute('aria-pressed', 'true');
+    collectedStars += 1;
+    const total = collectibleStars.length;
+    const complete = collectedStars === total;
+    starProgress.textContent = `${collectedStars} de ${total} estrellas`;
+    starNotice.textContent = complete
+      ? '¡Ganaste la insignia Amigo fiel!'
+      : `¡Estrella encontrada! ${starProgress.textContent}`;
+    starBadge.hidden = !complete;
+    get('memory-download').hidden = !complete;
+    window.clearTimeout(noticeTimer);
+    noticeTimer = window.setTimeout(() => { starNotice.textContent = ''; }, 3400);
+    if (complete) celebrate(star);
+  }, { once: true });
 });
 
 const activityButtons = Array.from(document.querySelectorAll('.activities button'));
-const activityImages = Array.from(get('activity-images').querySelectorAll('img'));
+const activityGallery = get('activity-images');
+const activityScenes = Array.from(activityGallery.querySelectorAll('.activity-scene'));
 let selectedActivity = 0;
 activityButtons.forEach((button, index) => {
   button.addEventListener('click', () => {
     if (index === selectedActivity) return;
     activityButtons[selectedActivity].setAttribute('aria-pressed', 'false');
-    activityImages[selectedActivity].classList.remove('is-selected');
+    activityScenes[selectedActivity].classList.remove('is-selected');
+    activityScenes[selectedActivity].setAttribute('aria-hidden', 'true');
+    activityScenes[selectedActivity].querySelector('.scene-character').classList.remove('toy-arrival');
     button.setAttribute('aria-pressed', 'true');
-    activityImages[index].classList.add('is-selected');
+    activityScenes[index].classList.add('is-selected');
+    activityScenes[index].removeAttribute('aria-hidden');
+    if (activityGallery.classList.contains('toy-visited')) {
+      activityScenes[index].querySelector('.scene-character').classList.add('toy-arrival');
+    }
     selectedActivity = index;
   });
 });
+
+function observeToyArrivals() {
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, intersectionRatio }) => {
+      const arrived = intersectionRatio >= .4;
+      const portrait = target.querySelector(target === activityGallery
+        ? '.is-selected .scene-character'
+        : '.scene-character');
+      target.classList.toggle('toy-visited', arrived);
+      portrait.classList.toggle('toy-arrival', arrived);
+    });
+  }, { threshold: .4 });
+  document.querySelectorAll('.editorial-frame, .activity-images').forEach((scene) => observer.observe(scene));
+}
 
 const confettiButton = get('confetti-button');
 confettiButton.addEventListener('click', () => {

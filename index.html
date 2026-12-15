@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff6f9">
+  <meta name="theme-color" content="#e8f5ff">
   <meta name="description" content="Una invitación para celebrar un cumpleaños muy especial.">
   <title>¡Cumple 7! · Invitación</title>
   <script>document.documentElement.classList.add('envelope-active');</script>
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="aventura.css">
   <script defer src="fiesta.js"></script>
   <script defer src="invitacion.js"></script>
+  <script defer src="assets/recuerdo-idnara.js"></script>
+  <script defer src="aventura.js"></script>
 </head>
 <body>
   <dialog class="envelope-gate" id="envelope-gate" aria-labelledby="envelope-title">
@@ -35,33 +38,35 @@
       <button class="music" type="button" aria-pressed="false"><span class="music-note" aria-hidden="true">♫</span><span id="music-label">Activar música</span></button>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Lluvia de confeti" aria-pressed="true" hidden><span class="sparkle" aria-hidden="true"></span></button>
     </div>
-    <audio id="melodia" src="Miley%20Cyrus%20-%20Flowers%20(Official%20Video).mp3" preload="metadata" loop></audio>
+    <audio id="melodia" src="Toy%20Story%20-%20Yo%20Soy%20Tu%20Amigo%20Fiel%20(By%20Ricardo%20Murgu%C3%ADa)%20(Video%20%26%20Letra).mp3" preload="metadata" loop></audio>
     <span id="music-feedback" class="sr-only" role="status"></span>
   </header>
 
   <main>
     <section class="slide opening" id="inicio" tabindex="-1" aria-labelledby="hero-title">
       <figure class="cover-media">
-        <img src="Gemini_Generated_Image_i5kj5ii5kj5ii5kj.jpeg" width="864" height="1152" alt="Niña con vestido rosa junto a un pastel con una vela en forma de 7" fetchpriority="high">
+        <img src="Gemini_Generated_Image_1761a41fb1d94168.jpeg" width="864" height="1152" alt="Idnara con vestido rosa y bastón azul junto a su pastel con vela de 7 años" fetchpriority="high">
       </figure>
       <div class="hero wrap">
-        <div class="hero-copy" id="wish-scene">
+        <div class="hero-copy">
           <p class="eyebrow">Estás invitado</p>
-          <h1 id="hero-title"><span data-nombre>IDNARA SCARLETT</span> <em>cumple 7</em><span class="exclamation">!</span></h1>
-          <p class="intro">Siete velitas, mucho pastel y una tarde para celebrar juntos.</p>
+          <h1 id="hero-title"><span data-nombre>IDNARA SCARLETT</span> <em>cumple <span class="age">7</span></em><span class="exclamation">!</span></h1>
+          <p class="intro">¡La fiesta es una aventura! Ven a jugar, bailar y soplar las velitas conmigo.</p>
           <div class="cover-actions">
             <a href="#fiesta" class="button primary cover-link" id="open-invitation">Ver la fiesta <span aria-hidden="true">↓</span></a>
-            <button type="button" class="wish-button" id="wish-button" hidden>
+            <button type="button" class="wish-button" id="wish-button" aria-haspopup="dialog">
               <span class="wish-candle" aria-hidden="true">7</span>
-              <span id="wish-label">Pide un deseo</span>
+              Pide un deseo
             </button>
+            <button type="button" class="wish-button" id="room-button" aria-haspopup="dialog">Explorar el cuarto</button>
           </div>
-          <p class="wish-message" id="wish-message" role="status"></p>
         </div>
       </div>
+      <button class="collectible" type="button" data-star aria-label="Recoger estrella de la portada" aria-pressed="false"><span class="sparkle" aria-hidden="true"></span></button>
     </section>
 
     <section class="slide details" id="fiesta" tabindex="-1" aria-labelledby="party-title">
+      <div class="station-decoration station-rope" aria-hidden="true"></div>
       <div class="wrap section-inner">
         <div class="section-heading" data-reveal>
           <span class="sparkle heading-sparkle" aria-hidden="true"></span>
@@ -69,9 +74,13 @@
           <p>Guarda la fecha y ven a festejar conmigo.</p>
         </div>
         <figure class="section-image details-image editorial-frame" data-reveal>
-          <img src="assets/detalles.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+          <img class="scene-background" src="assets/juguetes-fiesta.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+          <img class="scene-character" data-arrival="flight" src="assets/personaje-buzz.jpg" width="360" height="360" alt="Buzz Lightyear" decoding="async" loading="lazy">
+          <button class="launch-button button secondary" id="launch-buzz" type="button">Despegar con Buzz</button>
+          <button class="collectible" type="button" data-star aria-label="Recoger estrella de El gran día" aria-pressed="false"><span class="sparkle" aria-hidden="true"></span></button>
         </figure>
         <div class="ticket-grid">
+          <p class="ticket-label">Boleto de la fiesta</p>
           <article class="ticket" data-reveal>
             <span class="draw-icon calendar" aria-hidden="true"></span>
             <h3>Cuándo</h3>
@@ -80,7 +89,7 @@
           </article>
           <article class="ticket" data-reveal>
             <span class="draw-icon pin" aria-hidden="true"></span>
-            <h3>Dónde</h3>
+            <h3>Destino</h3>
             <p id="lugar" class="ticket-main">Terraza El Rehilete</p>
             <p id="direccion" hidden></p>
             <a class="text-link" id="mapa" target="_blank" rel="noopener" hidden><span id="mapa-label">Cómo llegar</span> <span aria-hidden="true">↗</span></a>
@@ -100,16 +109,32 @@
     </section>
 
     <section class="slide plan" id="actividades" tabindex="-1" aria-labelledby="plan-title">
+      <div class="station-decoration station-blocks" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap section-inner">
         <div class="section-heading" data-reveal>
           <span class="sparkle heading-sparkle" aria-hidden="true"></span>
-          <h2 id="plan-title">Una, dos, tres… ¡fiesta!</h2>
+          <h2 id="plan-title">¡Que empiece el juego!</h2>
+          <div class="play-actions">
+            <button type="button" class="button secondary" id="toy-box-button" aria-haspopup="dialog">Abrir caja de juguetes</button>
+            <button type="button" class="button secondary" id="coloring-download">Lámina para colorear</button>
+            <span class="star-progress"><span class="sparkle" aria-hidden="true"></span><span id="star-progress">Encuentra las 3 estrellas</span></span>
+          </div>
         </div>
         <div class="activity-gallery" data-reveal>
           <figure class="section-image activity-images" id="activity-images">
-            <img class="is-selected" src="assets/actividades.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
-            <img src="assets/pastel.jpg" width="900" height="900" alt="" decoding="async" loading="lazy">
-            <img src="assets/baile.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+            <div class="activity-scene is-selected">
+              <img class="scene-background" src="assets/juguetes-juegos.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+              <img class="scene-character" src="assets/personaje-rex.jpg" width="360" height="360" alt="Rex, el dinosaurio" decoding="async" loading="lazy">
+            </div>
+            <div class="activity-scene" aria-hidden="true">
+              <img class="scene-background" src="assets/juguetes-pastel.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+              <img class="scene-character" src="assets/personaje-woody.jpg" width="360" height="360" alt="Woody, el vaquero" decoding="async" loading="lazy">
+            </div>
+            <div class="activity-scene" aria-hidden="true">
+              <img class="scene-background" src="assets/juguetes-baile.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+              <img class="scene-character" src="assets/personaje-jessie.jpg" width="360" height="360" alt="Jessie, la vaquera" decoding="async" loading="lazy">
+            </div>
+            <button class="collectible" type="button" data-star aria-label="Recoger estrella de Actividades" aria-pressed="false"><span class="sparkle" aria-hidden="true"></span></button>
           </figure>
           <ol class="activities">
             <li><button type="button" aria-pressed="true" aria-controls="activity-images"><span class="activity-number" aria-hidden="true">01</span><span class="activity-copy"><strong>Juegos y risas</strong><span>Vamos a jugar y divertirnos juntos.</span></span></button></li>
@@ -121,31 +146,113 @@
     </section>
 
     <section class="slide closing" id="despedida" tabindex="-1" aria-labelledby="rsvp-title">
+      <div class="station-decoration station-fold" aria-hidden="true"></div>
       <div class="wrap rsvp" data-reveal>
         <figure class="section-image farewell-image editorial-frame">
-          <img src="assets/despedida.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+          <img class="scene-background" src="assets/juguetes-regalo.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+          <img class="scene-character" src="assets/personaje-cara-de-papa.jpg" width="360" height="360" alt="Señor Cara de Papa" decoding="async" loading="lazy">
         </figure>
         <div class="rsvp-copy">
           <span class="sparkle heading-sparkle" aria-hidden="true"></span>
           <h2 id="rsvp-title">¡Te espero!</h2>
           <p>Me encantará celebrar mis 7 años contigo.</p>
           <div class="rsvp-actions">
-            <a class="button primary" id="rsvp-link" target="_blank" rel="noopener" hidden>Confirmar por WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="button primary" id="rsvp-link" target="_blank" rel="noopener" aria-haspopup="dialog" hidden>Confirmar por WhatsApp</a>
             <button class="button secondary" id="confetti-button" type="button">Lanzar confeti <span class="sparkle" aria-hidden="true"></span></button>
           </div>
           <span id="confetti-feedback" class="sr-only" role="status"></span>
+          <p class="star-badge" id="star-badge" hidden><span class="sparkle" aria-hidden="true"></span> Insignia Amigo fiel</p>
+          <button type="button" class="button secondary" id="memory-download" hidden>Descargar recuerdo</button>
           <footer class="signature">Con cariño, <strong data-nombre>IDNARA SCARLETT</strong></footer>
         </div>
       </div>
     </section>
   </main>
+  <dialog class="play-dialog room-dialog" id="room-dialog" aria-labelledby="room-title">
+    <form method="dialog" class="play-close"><button type="submit" aria-label="Cerrar cuarto">×</button></form>
+    <h2 id="room-title">El cuarto de Idnara</h2>
+    <div class="room-controls">
+      <button type="button" class="button secondary" id="room-light" aria-pressed="false">Modo noche</button>
+    </div>
+    <div class="turntable room-view" data-turntable="room" aria-label="Maqueta del cuarto">
+      <div class="turn-model room-model">
+        <div class="room-wall" aria-hidden="true"></div>
+        <div class="room-floor" aria-hidden="true"></div>
+        <div class="room-window" aria-hidden="true"><span></span></div>
+        <img class="room-toy room-woody" src="assets/personaje-woody.jpg" width="360" height="360" alt="Woody" loading="lazy">
+        <img class="room-toy room-rex" src="assets/personaje-rex.jpg" width="360" height="360" alt="Rex" loading="lazy">
+        <img class="room-toy room-buzz" src="assets/personaje-buzz.jpg" width="360" height="360" alt="Buzz Lightyear" loading="lazy">
+      </div>
+    </div>
+    <div class="turn-controls" role="group" aria-label="Girar la maqueta">
+      <button type="button" data-turn="-1" aria-label="Girar cuarto a la izquierda">‹</button>
+      <span>Desliza para explorar</span>
+      <button type="button" data-turn="1" aria-label="Girar cuarto a la derecha">›</button>
+    </div>
+  </dialog>
+  <dialog class="play-dialog toy-dialog" id="toy-dialog" aria-labelledby="toy-title">
+    <form method="dialog" class="play-close"><button type="submit" aria-label="Cerrar caja de juguetes">×</button></form>
+    <h2 id="toy-title">Caja de juguetes</h2>
+    <p class="play-instruction">Toca un personaje para que cobre vida.</p>
+    <div class="turntable box-view" data-turntable="box">
+    <div class="toy-box turn-model">
+      <div class="toy-box-lid" aria-hidden="true"></div>
+      <div class="toy-grid">
+        <button type="button" data-toy="buzz"><img src="assets/personaje-buzz.jpg" width="360" height="360" alt="" loading="lazy">Buzz</button>
+        <button type="button" data-toy="woody"><img src="assets/personaje-woody.jpg" width="360" height="360" alt="" loading="lazy">Woody</button>
+        <button type="button" data-toy="jessie"><img src="assets/personaje-jessie.jpg" width="360" height="360" alt="" loading="lazy">Jessie</button>
+        <button type="button" data-toy="rex"><img src="assets/personaje-rex.jpg" width="360" height="360" alt="" loading="lazy">Rex</button>
+        <button type="button" data-toy="papa"><img src="assets/personaje-cara-de-papa.jpg" width="360" height="360" alt="" loading="lazy">Sr. Cara de Papa</button>
+      </div>
+    </div>
+    </div>
+    <div class="turn-controls" role="group" aria-label="Girar la caja">
+      <button type="button" data-turn="-1" aria-label="Girar caja a la izquierda">‹</button>
+      <span>Desliza para girar</span>
+      <button type="button" data-turn="1" aria-label="Girar caja a la derecha">›</button>
+    </div>
+    <p class="play-status" id="toy-message" role="status"></p>
+  </dialog>
+  <dialog class="play-dialog wish-dialog" id="wish-dialog" aria-labelledby="wish-title">
+    <form method="dialog" class="play-close"><button type="submit" aria-label="Cerrar pastel de cumpleaños">×</button></form>
+    <h2 id="wish-title">¡Pide un deseo!</h2>
+    <div class="turntable cake-view" data-turntable="cake">
+      <div class="turn-model cake-model">
+        <div class="cake-cylinder" aria-hidden="true"><div class="cake-top"></div><div class="cake-sides"></div><div class="cake-platter"></div></div>
+        <button type="button" class="cake-seven" aria-label="Soplar la vela del pastel">7<span class="cake-flame" aria-hidden="true"></span><span class="cake-smoke" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="turn-controls" role="group" aria-label="Girar el pastel">
+      <button type="button" data-turn="-1" aria-label="Girar pastel a la izquierda">‹</button>
+      <span>Gira el pastel</span>
+      <button type="button" data-turn="1" aria-label="Girar pastel a la derecha">›</button>
+    </div>
+    <button type="button" class="button primary" id="wish-toggle">Soplar la vela</button>
+    <p class="play-status" id="wish-message" role="status"></p>
+    <canvas class="particle-burst" id="wish-sparks" aria-hidden="true"></canvas>
+  </dialog>
+  <dialog class="play-dialog rsvp-dialog" id="rsvp-dialog" aria-labelledby="rsvp-form-title">
+    <form method="dialog" class="play-close"><button type="submit" aria-label="Cerrar confirmación">×</button></form>
+    <h2 id="rsvp-form-title">Confirma tu asistencia</h2>
+    <form class="rsvp-form" id="rsvp-form" target="_blank" rel="noopener">
+      <label for="guest-name">Tu nombre</label>
+      <input id="guest-name" type="text" autocomplete="name" required maxlength="100">
+      <label for="guest-count">¿Cuántos acompañantes llevarás?</label>
+      <input id="guest-count" type="number" inputmode="numeric" min="0" step="1" value="0" required>
+      <input id="guest-message" type="hidden" name="text">
+      <button class="button primary" type="submit">Abrir WhatsApp <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
   <nav class="slide-nav" aria-label="Diapositivas de la invitación">
+    <div class="railway" aria-hidden="true"><span class="railway-train"><i></i><b></b><em></em></span></div>
     <a href="#inicio" aria-current="location">Portada</a>
     <a href="#fiesta">El gran día</a>
     <a href="#actividades">Actividades</a>
     <a href="#despedida">Despedida</a>
   </nav>
   <div id="ambient-confetti" aria-hidden="true" hidden></div>
+  <p class="star-notice" id="star-notice" role="status"></p>
+  <p class="sr-only" id="adventure-status" role="status"></p>
   <canvas class="particle-burst" id="confetti" aria-hidden="true"></canvas>
 </body>
 </html>
