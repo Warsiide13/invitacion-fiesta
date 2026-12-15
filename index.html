@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff6f9">
+  <meta name="description" content="Una invitación para celebrar un cumpleaños muy especial.">
+  <title>¡Cumple 7! · Invitación</title>
+  <script>document.documentElement.classList.add('envelope-active');</script>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="fiesta.js"></script>
+  <script defer src="invitacion.js"></script>
+</head>
+<body>
+  <dialog class="envelope-gate" id="envelope-gate" aria-labelledby="envelope-title">
+    <div class="envelope-content">
+      <span class="sparkle envelope-emblem" aria-hidden="true"></span>
+      <h2 id="envelope-title">¡Tienes una <em>invitación!</em></h2>
+      <button type="button" class="envelope-trigger" id="envelope-trigger" autofocus>
+        <span class="envelope" aria-hidden="true">
+          <span class="envelope-back"></span>
+          <span class="envelope-letter"><span>7</span></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal"><span class="sparkle"></span></span>
+        </span>
+        <span class="button primary envelope-label">¡Ábrela! <span class="sparkle" aria-hidden="true"></span></span>
+      </button>
+    </div>
+    <canvas class="particle-burst" id="envelope-sparks" aria-hidden="true"></canvas>
+  </dialog>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="sparkle" aria-hidden="true"></span> Cumple de <span data-nombre>Sofía</span></a>
+    <div class="topbar-actions">
+      <button class="music" type="button" aria-pressed="false"><span class="music-note" aria-hidden="true">♫</span><span id="music-label">Activar música</span></button>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Lluvia de confeti" aria-pressed="true" hidden><span class="sparkle" aria-hidden="true"></span></button>
+    </div>
+    <audio id="melodia" src="Miley%20Cyrus%20-%20Flowers%20(Official%20Video).mp3" preload="metadata" loop></audio>
+    <span id="music-feedback" class="sr-only" role="status"></span>
+  </header>
+
+  <main>
+    <section class="slide opening" id="inicio" tabindex="-1" aria-labelledby="hero-title">
+      <figure class="cover-media">
+        <img src="Gemini_Generated_Image_i5kj5ii5kj5ii5kj.jpeg" width="864" height="1152" alt="Niña con vestido rosa junto a un pastel con una vela en forma de 7" fetchpriority="high">
+      </figure>
+      <div class="hero wrap">
+        <div class="hero-copy" id="wish-scene">
+          <p class="eyebrow">Estás invitado</p>
+          <h1 id="hero-title"><span data-nombre>Sofía</span> <em>cumple 7</em><span class="exclamation">!</span></h1>
+          <p class="intro">Siete velitas, mucho pastel y una tarde para celebrar juntos.</p>
+          <div class="cover-actions">
+            <a href="#fiesta" class="button primary cover-link" id="open-invitation">Ver la fiesta <span aria-hidden="true">↓</span></a>
+            <button type="button" class="wish-button" id="wish-button" hidden>
+              <span class="wish-candle" aria-hidden="true">7</span>
+              <span id="wish-label">Pide un deseo</span>
+            </button>
+          </div>
+          <p class="wish-message" id="wish-message" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide details" id="fiesta" tabindex="-1" aria-labelledby="party-title">
+      <div class="wrap section-inner">
+        <div class="section-heading" data-reveal>
+          <span class="sparkle heading-sparkle" aria-hidden="true"></span>
+          <h2 id="party-title">El gran día</h2>
+          <p>Guarda la fecha y ven a festejar conmigo.</p>
+        </div>
+        <figure class="section-image details-image editorial-frame" data-reveal>
+          <img src="assets/detalles.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+        </figure>
+        <div class="ticket-grid">
+          <article class="ticket" data-reveal>
+            <span class="draw-icon calendar" aria-hidden="true"></span>
+            <h3>Cuándo</h3>
+            <time id="fecha">Sábado, 20 de febrero</time>
+            <p id="hora">4:00 p. m.</p>
+          </article>
+          <article class="ticket" data-reveal>
+            <span class="draw-icon pin" aria-hidden="true"></span>
+            <h3>Dónde</h3>
+            <p id="lugar" class="ticket-main">Jardín de fiestas</p>
+            <p id="direccion">Dirección por confirmar</p>
+            <a class="text-link" id="mapa" target="_blank" rel="noopener" hidden><span id="mapa-label">Cómo llegar</span> <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="countdown" data-reveal>
+          <h3 id="countdown-title">Cuenta regresiva</h3>
+          <div class="clock" id="clock" role="group" aria-labelledby="countdown-title" hidden>
+            <div><strong id="days">00</strong><span>Días</span></div>
+            <div><strong id="hours">00</strong><span>Horas</span></div>
+            <div><strong id="minutes">00</strong><span>Min</span></div>
+            <div><strong id="seconds">00</strong><span>Seg</span></div>
+          </div>
+          <p id="countdown-message" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide plan" id="actividades" tabindex="-1" aria-labelledby="plan-title">
+      <div class="wrap section-inner">
+        <div class="section-heading" data-reveal>
+          <span class="sparkle heading-sparkle" aria-hidden="true"></span>
+          <h2 id="plan-title">Una, dos, tres… ¡fiesta!</h2>
+        </div>
+        <div class="activity-gallery" data-reveal>
+          <figure class="section-image activity-images" id="activity-images">
+            <img class="is-selected" src="assets/actividades.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+            <img src="assets/pastel.jpg" width="900" height="900" alt="" decoding="async" loading="lazy">
+            <img src="assets/baile.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+          </figure>
+          <ol class="activities">
+            <li><button type="button" aria-pressed="true" aria-controls="activity-images"><span class="activity-number" aria-hidden="true">01</span><span class="activity-copy"><strong>Juegos y risas</strong><span>Vamos a jugar y divertirnos juntos.</span></span></button></li>
+            <li><button type="button" aria-pressed="false" aria-controls="activity-images"><span class="activity-number" aria-hidden="true">02</span><span class="activity-copy"><strong>Hora del pastel</strong><span>Cantemos las mañanitas y soplemos las velitas.</span></span></button></li>
+            <li><button type="button" aria-pressed="false" aria-controls="activity-images"><span class="activity-number" aria-hidden="true">03</span><span class="activity-copy"><strong>¡A bailar!</strong><span>La pista es de todos. Trae tus mejores pasos.</span></span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide closing" id="despedida" tabindex="-1" aria-labelledby="rsvp-title">
+      <div class="wrap rsvp" data-reveal>
+        <figure class="section-image farewell-image editorial-frame">
+          <img src="assets/despedida.jpg" width="900" height="600" alt="" decoding="async" loading="lazy">
+        </figure>
+        <div class="rsvp-copy">
+          <span class="sparkle heading-sparkle" aria-hidden="true"></span>
+          <h2 id="rsvp-title">¡Te espero!</h2>
+          <p>Me encantará celebrar mis 7 años contigo.</p>
+          <div class="rsvp-actions">
+            <a class="button primary" id="rsvp-link" target="_blank" rel="noopener" hidden>Confirmar por WhatsApp <span aria-hidden="true">↗</span></a>
+            <button class="button secondary" id="confetti-button" type="button">Lanzar confeti <span class="sparkle" aria-hidden="true"></span></button>
+          </div>
+          <span id="confetti-feedback" class="sr-only" role="status"></span>
+          <footer class="signature">Con cariño, <strong data-nombre>Sofía</strong></footer>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="slide-nav" aria-label="Diapositivas de la invitación">
+    <a href="#inicio" aria-current="location">Portada</a>
+    <a href="#fiesta">El gran día</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#despedida">Despedida</a>
+  </nav>
+  <div id="ambient-confetti" aria-hidden="true" hidden></div>
+  <canvas class="particle-burst" id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
